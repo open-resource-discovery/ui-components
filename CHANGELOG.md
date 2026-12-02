@@ -155,3 +155,10 @@ Initial open-source release of `@open-resource-discovery/ui-components`.
 - Storybook docs site published to GitHub Pages with PR preview workflow.
 - CI workflow with typecheck, lint, unit tests (vitest), and Storybook build.
 - Apache-2.0 license and REUSE compliance.
+
+
+## [unreleased]
+
+## [[0.3.2](https://github.com/open-resource-discovery/ui-components/releases/tag/v0.3.2)] - 2026-12-02
+This release includes the changes below.
+
