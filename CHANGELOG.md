@@ -5,6 +5,31 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) rules.
 
+## Unreleased
+
+### Added
+
+- Added `publish:package` to build the library explicitly before publishing when lifecycle scripts are disabled.
+- Added a merge-triggered cleanup workflow for the ten Renovate PRs superseded by [#103](https://github.com/open-resource-discovery/ui-components/pull/103).
+
+### Changed
+
+- Set the minimum supported Node version to `22.23.5` and use it for library builds and npm releases. Storybook builds, deployment, and previews use the latest Node 26 patch; CI tests the library on Node 22, 24, and 26.
+- Updated `react-resizable-panels` to `4.27.0`, development React and React DOM to `19.3.1`, and their TypeScript types. React 18/19 peer support is preserved.
+- Updated Storybook to `10.6.10`, Vite to `8.4.1`, `@vitejs/plugin-react` to `6.3.1`, Vitest and its coverage plugin to `5.1.2`, ESLint to `10.16.0`, jsdom to `31.0.1`, and Prettier to `3.10.1`. Updated the shared GitHub release-action pin and consolidated the dependency lockfile ([#103](https://github.com/open-resource-discovery/ui-components/pull/103)).
+
+### Fixed
+
+- Corrected `test:ci` and `test:watch` to use Vitest instead of stale Jest commands, and added the matching coverage plugin.
+- Fixed Storybook CI, preview, and deployment failures caused by selecting a prerelease Node version.
+
+### Security
+
+- Hardened dependency installs by disabling lifecycle scripts, enforcing strict peer resolution, and adding a two-day package-age gate. Repository development now requires npm `11.20` or newer.
+- Hardened GitHub Actions with immutable Action pins, scoped job permissions, and CODEOWNERS coverage for CI, Storybook, and installation policy.
+- Restricted releases to `main` and added npm provenance to package publishing. PR previews are limited to same-repository pull requests; the privileged fork-preview worker was removed.
+- Updated vulnerable transitive dependencies, including `cross-spawn` and `ws` ([#100](https://github.com/open-resource-discovery/ui-components/pull/100)).
+
 ## [[0.3.1](https://github.com/open-resource-discovery/ui-components/releases/tag/v0.3.1)] - 2026-10-23
 
 ### Fixed
