@@ -95,7 +95,7 @@
     "@storybook/addon-docs": "^10.6.0",
     "@storybook/react-vite": "^10.6.0",
     "@tailwindcss/vite": "^4.0.0",
-    "@testing-library/jest-dom": "^7.0.0",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.0.0",
     "@types/react": "^19.2.15",
     "@types/react-dom": "^19.0.0",
@@ -124,11 +124,11 @@
   "overrides": {
     "dompurify": "^3.4.5"
   },
-  "packageManager": "npm@11.20.0",
+  "packageManager": "npm@12.2.3",
   "devEngines": {
     "packageManager": {
       "name": "npm",
-      "version": ">=11.20.0",
+      "version": ">=12.2.3",
       "onFail": "error"
     }
   },
