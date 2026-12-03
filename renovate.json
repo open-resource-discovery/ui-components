@@ -3,18 +3,27 @@
   "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
   "packageRules": [
     {
-      "description": "Preserve the published library minimum Node and npm versions.",
+      "description": "Preserve the published library minimum npm version.",
       "matchManagers": ["npm"],
       "matchFileNames": ["package.json"],
       "matchDepTypes": ["engines"],
-      "matchPackageNames": ["node", "npm"],
+      "matchPackageNames": ["npm"],
       "enabled": false
     },
     {
-      "description": "Keep exact minimum-Node CI and release coverage; newer development runtimes can still update.",
+      "description": "Allow minor and patch increases within Node 22 and group all library minimum-version references.",
+      "matchManagers": ["npm", "custom.regex"],
+      "matchPackageNames": ["node"],
+      "matchCurrentValue": "/^(?:>=)?22(?:\\.|$)/",
+      "allowedVersions": "^22",
+      "rangeStrategy": "bump",
+      "groupName": "Node 22"
+    },
+    {
+      "description": "Update exact library Node 22 CI pins through the shared Node datasource; newer development runtimes still update normally.",
       "matchManagers": ["github-actions"],
       "matchPackageNames": ["node", "actions/node-versions"],
-      "matchCurrentValue": "22.23.5",
+      "matchCurrentValue": "/^22\\.\\d+\\.\\d+$/",
       "enabled": false
     },
     {
@@ -48,6 +57,20 @@
         "node": "22.23.5"
       },
       "constraintsFiltering": "strict"
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Update exact Node 22 test, build, release, and dependency-compatibility versions from the same datasource as the library engine.",
+      "managerFilePatterns": ["/^(?:renovate\\.json|\\.github/workflows/(?:ci|release)\\.yml)$/"],
+      "matchStrings": [
+        "node-version:\\s*(?:\\[\\s*)?\"(?<currentValue>22\\.\\d+\\.\\d+)\"",
+        "\"node\":\\s*\"(?<currentValue>22\\.\\d+\\.\\d+)\""
+      ],
+      "depNameTemplate": "node",
+      "datasourceTemplate": "node-version",
+      "versioningTemplate": "node"
     }
   ]
 }
