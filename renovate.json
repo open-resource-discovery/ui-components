@@ -1,4 +1,53 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"]
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "packageRules": [
+    {
+      "description": "Preserve the published library minimum Node and npm versions.",
+      "matchManagers": ["npm"],
+      "matchFileNames": ["package.json"],
+      "matchDepTypes": ["engines"],
+      "matchPackageNames": ["node", "npm"],
+      "enabled": false
+    },
+    {
+      "description": "Keep exact minimum-Node CI and release coverage; newer development runtimes can still update.",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["node", "actions/node-versions"],
+      "matchCurrentValue": "22.23.5",
+      "enabled": false
+    },
+    {
+      "description": "Allow npm tooling updates only when they support the exact minimum library Node version.",
+      "matchManagers": ["npm"],
+      "matchDatasources": ["npm"],
+      "matchPackageNames": ["npm"],
+      "matchDepTypes": ["packageManager", "devEngines.packageManager"],
+      "constraints": {
+        "node": "22.23.5"
+      },
+      "constraintsFiltering": "strict"
+    },
+    {
+      "description": "Keep runtime dependency updates compatible with the exact minimum library Node and npm versions.",
+      "matchManagers": ["npm"],
+      "matchDatasources": ["npm"],
+      "matchDepTypes": ["dependencies", "optionalDependencies"],
+      "constraints": {
+        "node": "22.23.5",
+        "npm": "10.9.9"
+      },
+      "constraintsFiltering": "strict"
+    },
+    {
+      "description": "Keep development dependency updates compatible with the exact minimum library Node version.",
+      "matchManagers": ["npm"],
+      "matchDatasources": ["npm"],
+      "matchDepTypes": ["devDependencies"],
+      "constraints": {
+        "node": "22.23.5"
+      },
+      "constraintsFiltering": "strict"
+    }
+  ]
 }
