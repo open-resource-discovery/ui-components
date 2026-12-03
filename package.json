@@ -124,7 +124,7 @@
   "overrides": {
     "dompurify": "^3.4.5"
   },
-  "packageManager": "npm@11.20.0",
+  "packageManager": "npm@12.2.3",
   "devEngines": {
     "packageManager": {
       "name": "npm",
