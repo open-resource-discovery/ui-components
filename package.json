@@ -92,8 +92,8 @@
     "@microsoft/api-extractor": "^7.59.3",
     "@monaco-editor/react": "^4.7.0",
     "@sap/eslint-config": "^0.5.1",
-    "@storybook/addon-docs": "^10.6.0",
-    "@storybook/react-vite": "^10.6.0",
+    "@storybook/addon-docs": "^11.0.0",
+    "@storybook/react-vite": "^11.0.0",
     "@tailwindcss/vite": "^4.0.0",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.0.0",
@@ -102,13 +102,13 @@
     "@vitejs/plugin-react": "^6.2.1",
     "ajv": "^8.20.0",
     "eslint": "^10.4.0",
-    "eslint-plugin-storybook": "10.6.10",
+    "eslint-plugin-storybook": "11.0.2",
     "jsdom": "^31.0.0",
     "prettier": "^3.9.10",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "shiki": "^4.6.0",
-    "storybook": "^10.6.0",
+    "storybook": "^11.0.0",
     "tailwindcss": "^4.0.0",
     "terser": "^5.51.2",
     "typescript": "^6.0.3",
@@ -122,13 +122,19 @@
     "npm": ">=10.9.9"
   },
   "overrides": {
-    "dompurify": "^3.4.5"
+    "dompurify": "^3.5.0",
+    "@microsoft/api-extractor": {
+      "minimatch": "^11.0.10"
+    },
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "^11.0.10"
+    }
   },
   "packageManager": "npm@12.2.3",
   "devEngines": {
     "packageManager": {
       "name": "npm",
-      "version": ">=12.2.3",
+      "version": ">=11.20.0",
       "onFail": "error"
     }
   },

@@ -18,11 +18,6 @@ const preview: Preview = {
         date: /Date$/i,
       },
     },
-    options: {
-      storySort: {
-        order: ["Styleguide", "Theme", "*"],
-      },
-    },
   },
   initialGlobals: {
     backgrounds: { value: "light" },
