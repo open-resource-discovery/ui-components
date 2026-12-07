@@ -3,6 +3,14 @@
   "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
   "packageRules": [
     {
+      "description": "Preserve compatibility filters; grouped Node 22 updates synchronize the Node constraints through the custom manager.",
+      "matchManagers": ["renovate-config"],
+      "matchFileNames": ["renovate.json"],
+      "matchDepTypes": ["tool-constraint"],
+      "matchPackageNames": ["node", "npm"],
+      "enabled": false
+    },
+    {
       "description": "Preserve the published library minimum npm version.",
       "matchManagers": ["npm"],
       "matchFileNames": ["package.json"],
