@@ -41,7 +41,7 @@
       "matchPackageNames": ["npm"],
       "matchDepTypes": ["packageManager", "devEngines.packageManager"],
       "constraints": {
-        "node": "22.23.5"
+        "node": "22.24.0"
       },
       "constraintsFiltering": "strict"
     },
@@ -51,7 +51,7 @@
       "matchDatasources": ["npm"],
       "matchDepTypes": ["dependencies", "optionalDependencies"],
       "constraints": {
-        "node": "22.23.5",
+        "node": "22.24.0",
         "npm": "10.9.9"
       },
       "constraintsFiltering": "strict"
@@ -62,7 +62,7 @@
       "matchDatasources": ["npm"],
       "matchDepTypes": ["devDependencies"],
       "constraints": {
-        "node": "22.23.5"
+        "node": "22.24.0"
       },
       "constraintsFiltering": "strict"
     }
