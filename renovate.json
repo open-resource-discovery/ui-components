@@ -3,7 +3,7 @@
   "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
   "packageRules": [
     {
-      "description": "Preserve compatibility filters; grouped Node 22 updates synchronize the Node constraints through the custom manager.",
+      "description": "Preserve the exact library Node and npm compatibility constraints.",
       "matchManagers": ["renovate-config"],
       "matchFileNames": ["renovate.json"],
       "matchDepTypes": ["tool-constraint"],
@@ -19,16 +19,14 @@
       "enabled": false
     },
     {
-      "description": "Allow minor and patch increases within Node 22 and group all library minimum-version references.",
+      "description": "Preserve the declared library minimum Node version and its exact CI and release references.",
       "matchManagers": ["npm", "custom.regex"],
       "matchPackageNames": ["node"],
       "matchCurrentValue": "/^(?:>=)?22(?:\\.|$)/",
-      "allowedVersions": "^22",
-      "rangeStrategy": "bump",
-      "groupName": "Node 22"
+      "enabled": false
     },
     {
-      "description": "Update exact library Node 22 CI pins through the shared Node datasource; newer development runtimes still update normally.",
+      "description": "Preserve exact library Node 22 CI and release pins; newer development runtimes still update normally.",
       "matchManagers": ["github-actions"],
       "matchPackageNames": ["node", "actions/node-versions"],
       "matchCurrentValue": "/^22\\.\\d+\\.\\d+$/",
@@ -70,7 +68,7 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "Update exact Node 22 test, build, release, and dependency-compatibility versions from the same datasource as the library engine.",
+      "description": "Extract exact library Node 22 test, build, release, and compatibility references, protected from automatic bumps by the package rules.",
       "managerFilePatterns": ["/^(?:renovate\\.json|\\.github/workflows/(?:ci|release)\\.yml)$/"],
       "matchStrings": [
         "node-version:\\s*(?:\\[\\s*)?\"(?<currentValue>22\\.\\d+\\.\\d+)\"",
