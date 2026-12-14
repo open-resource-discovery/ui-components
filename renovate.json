@@ -3,7 +3,7 @@
   "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
   "packageRules": [
     {
-      "description": "Preserve the exact library Node and npm compatibility constraints.",
+      "description": "Preserve compatibility filters; grouped Node 22 updates synchronize the Node constraints through the custom manager.",
       "matchManagers": ["renovate-config"],
       "matchFileNames": ["renovate.json"],
       "matchDepTypes": ["tool-constraint"],
@@ -19,21 +19,24 @@
       "enabled": false
     },
     {
-      "description": "Preserve the declared library minimum Node version and its exact CI and release references.",
+      "description": "Allow stable minor and patch updates within the lowest supported library major, Node 22, and group the engine and compatibility constraints.",
       "matchManagers": ["npm", "custom.regex"],
       "matchPackageNames": ["node"],
       "matchCurrentValue": "/^(?:>=)?22(?:\\.|$)/",
-      "enabled": false
+      "allowedVersions": "^22",
+      "ignoreUnstable": true,
+      "rangeStrategy": "bump",
+      "groupName": "Node 22"
     },
     {
-      "description": "Preserve exact library Node 22 CI and release pins; newer development runtimes still update normally.",
+      "description": "Keep library CI and release selectors on Node 22; setup-node resolves stable minor and patch updates within that major.",
       "matchManagers": ["github-actions"],
       "matchPackageNames": ["node", "actions/node-versions"],
-      "matchCurrentValue": "/^22\\.\\d+\\.\\d+$/",
+      "matchCurrentValue": "/^22(?:\\.|$)/",
       "enabled": false
     },
     {
-      "description": "Allow npm tooling updates only when they support the exact minimum library Node version.",
+      "description": "Allow npm tooling updates only when they support the library Node 22 runtime.",
       "matchManagers": ["npm"],
       "matchDatasources": ["npm"],
       "matchPackageNames": ["npm"],
@@ -44,7 +47,7 @@
       "constraintsFiltering": "strict"
     },
     {
-      "description": "Keep runtime dependency updates compatible with the exact minimum library Node and npm versions.",
+      "description": "Keep runtime dependency updates compatible with the library Node 22 runtime and minimum npm version.",
       "matchManagers": ["npm"],
       "matchDatasources": ["npm"],
       "matchDepTypes": ["dependencies", "optionalDependencies"],
@@ -55,7 +58,7 @@
       "constraintsFiltering": "strict"
     },
     {
-      "description": "Keep development dependency updates compatible with the exact minimum library Node version.",
+      "description": "Keep development dependency updates compatible with the library Node 22 runtime.",
       "matchManagers": ["npm"],
       "matchDatasources": ["npm"],
       "matchDepTypes": ["devDependencies"],
@@ -68,12 +71,9 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "Extract exact library Node 22 test, build, release, and compatibility references, protected from automatic bumps by the package rules.",
-      "managerFilePatterns": ["/^(?:renovate\\.json|\\.github/workflows/(?:ci|release)\\.yml)$/"],
-      "matchStrings": [
-        "node-version:\\s*(?:\\[\\s*)?\"(?<currentValue>22\\.\\d+\\.\\d+)\"",
-        "\"node\":\\s*\"(?<currentValue>22\\.\\d+\\.\\d+)\""
-      ],
+      "description": "Update Node 22 compatibility constraints alongside the library engine while CI and releases follow the supported major.",
+      "managerFilePatterns": ["/^renovate\\.json$/"],
+      "matchStrings": ["\"node\":\\s*\"(?<currentValue>22\\.\\d+\\.\\d+)\""],
       "depNameTemplate": "node",
       "datasourceTemplate": "node-version",
       "versioningTemplate": "node"
